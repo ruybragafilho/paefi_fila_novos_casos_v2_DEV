@@ -39,6 +39,7 @@ function doGet(e) {
     // Lê os parâmetros enviados para o GET
     const controllerToken = e.parameter.apitoken;
     const nomeRecurso =  e.parameter.nomeRecurso;
+    const userID =  e.parameter.userID;
 
     // Realiza a autenticação do controller e em seguida o retorna
     // a mensagem apropriada

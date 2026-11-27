@@ -10,7 +10,7 @@ function serviceRoute( nomeRecurso, parametros ) {
   
     switch( nomeRecurso )  {
   
-      case "AUTHENTICATOR_GET": retorno = chamarAuthenticatorGET();
+      case "AUTHENTICATOR_GET": retorno = chamarAuthenticatorGET( parametros );
                                 break;
       
       case "AUTHENTICATOR_POST": retorno = chamarAuthenticatorPOST();
@@ -42,7 +42,7 @@ function serviceRoute( nomeRecurso, parametros ) {
 
 
 
-function chamarAuthenticatorGET() {
+function chamarAuthenticatorGET( parametros ) {
 
   // Authenticator URL
   const url = PropertiesService.getScriptProperties().getProperty('AUTHENTICATOR_URL');
@@ -53,7 +53,8 @@ function chamarAuthenticatorGET() {
   // Dados que serão enviados para o serviço    
   const apitoken = `apitoken=${API_TOKEN}`;
   const nomeRecurso = "nomeRecurso=AUTHENTICATOR";
-  const urlCompleta = url+"?"+apitoken+"&"+nomeRecurso;
+  const userID = `userID=${parametros.userID}`; 
+  const urlCompleta = url+"?"+apitoken+"&"+nomeRecurso+"&"+userID;
 
 
   // Executa a chamada REST
