@@ -29,6 +29,18 @@ class User {
         };
     }
 
+    get id() {
+        return this._id;
+    }
+
+    get name() {
+        return this._name;
+    }
+
+    get status() {
+        return this._status;
+    }
+
 } // Fim da classe User
 
 

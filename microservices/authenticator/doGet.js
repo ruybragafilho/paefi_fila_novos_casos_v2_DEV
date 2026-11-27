@@ -53,7 +53,7 @@ function doGet(e) {
         status: "success",
         mensagem: "Authenticator GET Ok" ,      
         nomeRecurso: nomeRecurso,
-        recurso: user
+        recurso: user.name
       });
 
     } else {
