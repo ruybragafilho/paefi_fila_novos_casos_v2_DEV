@@ -1,0 +1,86 @@
+"use strict";
+
+
+
+/**
+ * Classe User
+ * 
+ * Representa um user do sistema. Cada user tem 
+ *   . identificador
+ *   . nome
+ *   . status (1 == ativo / 0 == inativo)
+ */
+class User {
+
+    // Construtor
+    constructor( id, name, status ) {
+        this._id      =  id;
+        this._name    =  name;
+        this._status  =  status;
+    }    
+
+    // Método que retorna um objeto contendo
+    // seu id, name e status
+    getUser() {
+        return {
+            id:     this._id,
+            name:   this._name,
+            status: this._status
+        };
+    }
+
+} // Fim da classe User
+
+
+
+/**
+ * Classe User table
+ * 
+ * Representa a tabela de users do sistema. A tabela tem as colunas
+ *   . id = 0
+ *   . nome = 1
+ *   . status = 2
+ */
+class UserTable {
+
+    // Construtor
+    constructor() {
+      this._PLANILHA_USERS  =  SpreadsheetApp.openById(UserTable.ID_PLANILHA_USERS);
+      this._TABELA_USERS    =  this._PLANILHA_USERS.getSheetByName('USERS');
+      this._BUFFER_USERS    =  this._TABELA_USERS.getDataRange().getDisplayValues().splice(1);
+    }    
+
+    // Método que pesquisa um usuario na tabela
+    searchUser( idUser ) {
+
+        let id = --(parseInt(idUser));
+        let user_line = this._BUFFER_USERS[ id ];
+
+        let user = new User( 
+          user_line[UserTable.USER_ID],
+          user_line[UserTable.USER_NAME],
+          user_line[UserTable.USER_STATUS]
+        );
+
+        return user.getUser();
+    }
+
+} // Fim da classe UserTable
+
+// Atributos estáticos da classe CaseAttributeTable
+UserTable.USER_ID      =  0;
+UserTable.USER_NAME    =  1;
+UserTable.USER_STATUS  =  2;
+
+UserTable.ID_PLANILHA_USER = PropertiesService.getScriptProperties().getProperty('ID_PLANILHA_USER');
+
+
+
+function teste_UserTable() {
+
+    let userTable = new UserTable();
+
+    let user = userTable.searchUser( 2 );
+
+    console.log( user );
+}
