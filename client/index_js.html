@@ -25,6 +25,8 @@
     // Dados que serão enviados para o serviço
     const params = new URLSearchParams();
     params.append("nomeRecurso", nomeRecurso+"_GET");   
+
+    if( nomeRecurso === "AUTHENTICATOR" ) params.append("userID", "2");
     
     
     // Seleciona a div resposta apropriada 
