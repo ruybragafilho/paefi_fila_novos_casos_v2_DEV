@@ -42,7 +42,7 @@ function doGet(e) {
 
 
     // Chama o serviceRouter que irá se comunicar com o microserviço apropriado
-    let retorno = serviceRoute( nomeRecurso );    
+    let retorno = serviceRoute( nomeRecurso, e.parameter );    
 
 
     // Fluxo feliz - Responde a requisição    

@@ -1,7 +1,7 @@
 "use strict";
 
 
-function serviceRoute( nomeRecurso ) {
+function serviceRoute( nomeRecurso, parametros ) {
 
 
   try {
@@ -67,7 +67,7 @@ function chamarAuthenticatorGET() {
       throw new Error( `HTTP Error - ${response}` );
     }           
 
-    // Còdigo HTTP
+    // Código HTTP
     let codigoStatus = response.getResponseCode();
       
     // Código HTTP 200 ou 201

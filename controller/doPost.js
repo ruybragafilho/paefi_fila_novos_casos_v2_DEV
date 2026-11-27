@@ -41,7 +41,7 @@ function doPost(e) {
     
 
     // Chama o serviceRouter que irá se comunicar com o microserviço apropriado
-    let retorno = serviceRoute( nomeRecurso );
+    let retorno = serviceRoute( nomeRecurso, "" );
 
 
     // Fluxo feliz - Responde a requisição    
