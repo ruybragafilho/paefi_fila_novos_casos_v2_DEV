@@ -78,8 +78,8 @@ function chamarAuthenticatorGET( parametros ) {
 
       if(corpoResposta) {        
         let dadosRecebidos = JSON.parse(corpoResposta);  
-        console.log( `Controller GET Ok - ${dadosRecebidos.mensagem}` );
-        return `Controller GET Ok - ${dadosRecebidos.mensagem}`;
+        console.log( `Controller GET Ok - ${dadosRecebidos.mensagem} - ${dadosRecebidos.recurso}` );
+        return `Controller GET Ok - ${dadosRecebidos.mensagem} - ${dadosRecebidos.recurso}`;
       }
 
     // Códigos HTTP 400, 500, etc
