@@ -28,6 +28,18 @@ class CaseAttribute {
         };
     }
 
+    get id() {
+        return this._id;
+    }
+
+    get name() {
+        return this._name;
+    }
+
+    get status() {
+        return this._status;
+    }
+
 } // Fim da classe CaseAttribute
 
 
@@ -58,6 +70,10 @@ class Parameter extends CaseAttribute {
         
         return attribute;
     }    
+
+    get score() {
+        return this._score;
+    }
 
 } // Fim da classe Parameter
 
