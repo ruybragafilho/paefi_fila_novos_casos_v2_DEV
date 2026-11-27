@@ -53,7 +53,7 @@ class UserTable {
     // Método que pesquisa um usuario na tabela
     searchUser( idUser ) {
 
-        let id = --(parseInt(idUser));
+        let id = parseInt(idUser) - 1;
         let user_line = this._BUFFER_USERS[ id ];
 
         let user = new User( 
@@ -72,7 +72,7 @@ UserTable.USER_ID      =  0;
 UserTable.USER_NAME    =  1;
 UserTable.USER_STATUS  =  2;
 
-UserTable.ID_PLANILHA_USER = PropertiesService.getScriptProperties().getProperty('ID_PLANILHA_USER');
+UserTable.ID_PLANILHA_USERS = PropertiesService.getScriptProperties().getProperty('ID_PLANILHA_USERS');
 
 
 
