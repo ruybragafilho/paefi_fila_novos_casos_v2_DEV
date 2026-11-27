@@ -45,12 +45,15 @@ function doGet(e) {
     // a mensagem apropriada
     if( ApiAuthentication.authenticateController( controllerToken ) ) {
 
+      let userTable = new UserTable();
+      let user = userTable.searchUser( userID );      
+
       // Fluxo feliz - Responde a requisição    
       return responderJson({
         status: "success",
         mensagem: "Authenticator GET Ok" ,      
         nomeRecurso: nomeRecurso,
-        recurso: "JOAO"
+        recurso: user
       });
 
     } else {
