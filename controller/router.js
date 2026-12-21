@@ -54,6 +54,7 @@ function chamarAuthenticatorGET( parametros ) {
   const apitoken = `apitoken=${API_TOKEN}`;
   const nomeRecurso = "nomeRecurso=AUTHENTICATOR";
   const userID = `userID=${parametros.userID}`; 
+  
   const urlCompleta = url+"?"+apitoken+"&"+nomeRecurso+"&"+userID;
 
 
