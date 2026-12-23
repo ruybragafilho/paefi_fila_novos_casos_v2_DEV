@@ -77,6 +77,11 @@ class UserTable {
         return user.getUser();
     }
 
+    // Método que adiciona um novo usuário na tabela
+    addUser( userName ) {
+
+    }
+
 } // Fim da classe UserTable
 
 // Atributos estáticos da classe CaseAttributeTable
