@@ -37,18 +37,17 @@ function doPost(e) {
 
     // Lê e faz o parse do JSON enviado para o POST
     const payload  = JSON.parse( e.postData.contents );    
-    const nomeRecurso = payload.nomeRecurso;
     
 
     // Chama o serviceRouter que irá se comunicar com o microserviço apropriado
-    let retorno = serviceRoute( nomeRecurso, "" );
+    let retorno = serviceRoute( payload );
 
 
     // Fluxo feliz - Responde a requisição    
     return responderJson({
       status: "success",
-      mensagem: retorno,      
-      nomeRecurso: nomeRecurso
+      mensagem: retorno      
+
     });
     
 

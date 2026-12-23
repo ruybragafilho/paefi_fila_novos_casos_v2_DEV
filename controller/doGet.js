@@ -37,19 +37,14 @@ function doGet(e) {
     }
 
 
-    // Lê o parâmetro enviado para o GET
-    const nomeRecurso =  e.parameter.nomeRecurso;
-
-
     // Chama o serviceRouter que irá se comunicar com o microserviço apropriado
-    let retorno = serviceRoute( nomeRecurso, e.parameter );    
+    let retorno = serviceRoute( e.parameter );    
 
 
     // Fluxo feliz - Responde a requisição    
     return responderJson({
       status: "success",
-      mensagem: retorno,      
-      nomeRecurso: nomeRecurso
+      mensagem: retorno            
     });
 
 

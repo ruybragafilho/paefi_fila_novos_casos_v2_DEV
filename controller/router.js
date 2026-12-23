@@ -1,8 +1,9 @@
 "use strict";
 
 
-function serviceRoute( nomeRecurso, parametros ) {
+function serviceRoute( parametros ) {
 
+  const nomeRecurso = parametros.nomeRecurso;
 
   try {
 
@@ -13,7 +14,7 @@ function serviceRoute( nomeRecurso, parametros ) {
       case "AUTHENTICATOR_GET": retorno = chamarAuthenticatorGET( parametros );
                                 break;
       
-      case "AUTHENTICATOR_POST": retorno = chamarAuthenticatorPOST();
+      case "AUTHENTICATOR_POST": retorno = chamarAuthenticatorPOST( parametros );
                                  break;                              
   
       case "ENTITIES_GET": retorno = chamarEntitiesGET();
@@ -101,7 +102,7 @@ function chamarAuthenticatorGET( parametros ) {
     
 
 
-function chamarAuthenticatorPOST() {
+function chamarAuthenticatorPOST( parametros ) {
 
   // Authenticator URL
   const url = PropertiesService.getScriptProperties().getProperty('AUTHENTICATOR_URL');
@@ -112,7 +113,8 @@ function chamarAuthenticatorPOST() {
   // Dados que serão enviados para o serviço
   const body = {
     apitoken: API_TOKEN,
-    nomeRecurso: "AUTHENTICATOR"
+    nomeRecurso: "AUTHENTICATOR",
+    newName: parametros.newName
   };
 
   // Configuração da requisição REST POST
