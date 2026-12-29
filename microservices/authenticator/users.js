@@ -85,7 +85,7 @@ class UserTable {
         let newid = this._BUFFER_USERS.length;
         let newStatus = 1;
 
-        let newUser = [newid, userName, newStatus];
+        let newUser = [newid, userName.trim().toUpperCase(), newStatus];
 
         try {
 
@@ -98,7 +98,7 @@ class UserTable {
         }    
 
     } // Fim do método addUser
-    
+
 
 } // Fim da classe UserTable
 
