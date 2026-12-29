@@ -82,7 +82,7 @@ class UserTable {
     // Método que pesquisa um usuario na tabela
     addUser( userName ) {
 
-        let newid = this._BUFFER_USERS.length;
+        let newid = this._BUFFER_USERS.length + 1;
         let newStatus = 1;
 
         let newUser = [newid, userName.trim().toUpperCase(), newStatus];
