@@ -46,10 +46,27 @@
         })
 
         .then((data) => {
-          document.getElementById(idDiv).innerHTML = "Client GET Ok - " + data.mensagem;
-          console.log( "DATA BEGIN" )
-          console.log( data );   
-          console.log( "DATA END" )
+
+          if( nomeRecurso === "ENTITIES" ) {
+
+            let casos = "";
+
+            data.mensagem.forEach( c => {
+
+              casos = casos.concat(`${c.id} ${c.nome} ${c.cpf} ${c.pontuacao} ${c.status}<br>`);
+            });
+
+            document.getElementById(idDiv).innerHTML = "Client GET Ok - <br><br>" + casos;
+
+          } else {
+
+            document.getElementById(idDiv).innerHTML = "Client GET Ok - " + data.mensagem;
+            console.log( "DATA BEGIN" )
+            console.log( data );   
+            console.log( "DATA END" )
+
+          }
+
         })
 
         .catch((error) => {       
