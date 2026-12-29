@@ -45,15 +45,16 @@ function doGet(e) {
     // a mensagem apropriada
     if( ApiAuthentication.authenticateController( controllerToken ) ) {
 
-      let array_Attributes = new ArraysOfAttributeTables();  
-      let tabelas = array_Attributes.readTables();
+      let table = new CaseTable();  
+      let casos = table.getCases();
+
 
       // Fluxo feliz - Responde a requisição    
       return responderJson({
         status: "success",
         mensagem: "Entities GET Ok" ,      
         nomeRecurso: nomeRecurso,
-        recurso: tabelas
+        casos: casos
       });
 
     } else {
