@@ -64,7 +64,7 @@ function doGet(e) {
         status: "error",
         mensagem: "Entities GET Error - API Authentication Fail!" ,      
         nomeRecurso: nomeRecurso,
-        recurso: ""
+        casos: ""
       });      
 
     } // Fim do if-else

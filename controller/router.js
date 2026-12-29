@@ -204,7 +204,8 @@ function chamarEntitiesGET() {
       if(corpoResposta) {        
         let dadosRecebidos = JSON.parse(corpoResposta);  
         console.log( `Controller GET Ok - ${dadosRecebidos.mensagem}` );
-        return `Controller GET Ok - ${dadosRecebidos.mensagem}`;
+        //return `Controller GET Ok - ${dadosRecebidos.mensagem}`;
+        return dadosRecebidos.casos;
       }
 
     // Códigos HTTP 400, 500, etc
