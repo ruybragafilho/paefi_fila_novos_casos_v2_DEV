@@ -36,20 +36,37 @@ function doPost(e) {
 
 
     // Lê e faz o parse do JSON enviado para o POST
-    const payload  = JSON.parse( e.postData.contents ); 
+    const payload = JSON.parse( e.postData.contents ); 
     const controllerToken = payload.apitoken;   
     const nomeRecurso = payload.nomeRecurso;    
+    const newName = payload.newName;
 
     // Realiza a autenticação do controller e em seguida o retorna
     // a mensagem apropriada
     if( ApiAuthentication.authenticateController( controllerToken ) ) {
 
-      // Fluxo feliz - Responde a requisição    
-      return responderJson({
-        status: "success",
-        mensagem: "Authenticator POST Ok" ,      
-        nomeRecurso: nomeRecurso
-      });
+      let userTable = new UserTable();
+      let status = userTable.addUser( newName );            
+
+      if(status) {
+
+        // Novo Usuário inserido - Responde a requisição com success   
+        return responderJson({
+          status: "success",
+          mensagem: "Authenticator POST Ok" ,      
+          nomeRecurso: nomeRecurso
+        });
+
+      } else {
+
+        // Novo Usuário NÃO inserido - Responde a requisição com Fail
+        return responderJson({
+          status: "fail add new user",
+          mensagem: "Authenticator POST Ok" ,      
+          nomeRecurso: nomeRecurso
+        });
+
+      }
 
     } else {
      

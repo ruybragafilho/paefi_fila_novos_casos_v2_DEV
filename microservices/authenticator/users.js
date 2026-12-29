@@ -75,12 +75,30 @@ class UserTable {
         );
 
         return user.getUser();
-    }
 
-    // Método que adiciona um novo usuário na tabela
+    } // Fim do método searchUser
+
+
+    // Método que pesquisa um usuario na tabela
     addUser( userName ) {
 
-    }
+        let newid = this._BUFFER_USERS.length;
+        let newStatus = 1;
+
+        let newUser = [newid, userName, newStatus];
+
+        try {
+
+            this._TABELA_USERS.appendRow( newUser );
+            return true;            
+
+        } catch( error ) {
+
+            return false;
+        }    
+
+    } // Fim do método addUser
+    
 
 } // Fim da classe UserTable
 
