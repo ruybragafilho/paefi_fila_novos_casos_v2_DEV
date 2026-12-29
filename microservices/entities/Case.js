@@ -82,15 +82,17 @@ class CaseTable {
 
     getCases() {
 
-      let cases = this._BUFFER_CASES.map( case => {
+      let cases = this._BUFFER_CASES.map( c => {
         return {
-            id:         case[CaseTable.USER_ID],
-            nome:       case[CaseTable.USER_NOME],
-            cpf:        case[CaseTable.USER_CPF],
-            pontuacao:  case[CaseTable.USER_PONTUACAO],
-            status:     case[CaseTable.USER_STATUS]
+            id:         c[CaseTable.USER_ID],
+            nome:       c[CaseTable.USER_NOME],
+            cpf:        c[CaseTable.USER_CPF],
+            pontuacao:  c[CaseTable.USER_PONTUACAO],
+            status:     c[CaseTable.USER_STATUS]
         };
       });
+
+      return cases;
 
     }
 
