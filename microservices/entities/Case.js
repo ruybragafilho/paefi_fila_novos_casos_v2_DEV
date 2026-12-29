@@ -74,7 +74,7 @@ class CaseTable {
 
     // Construtor
     constructor() {
-      this._PLANILHA_CASES  =  SpreadsheetApp.openById(UserTable.ID_PLANILHA_CASES);
+      this._PLANILHA_CASES  =  SpreadsheetApp.openById(CaseTable.ID_PLANILHA_CASES);
       this._TABELA_CASES    =  this._PLANILHA_CASES.getSheetByName('CASES');
       this._BUFFER_CASES    =  this._TABELA_CASES.getDataRange().getDisplayValues().splice(1);
     }    
