@@ -107,13 +107,3 @@ CaseTable.USER_STATUS      =  4;
 
 CaseTable.ID_PLANILHA_CASES = PropertiesService.getScriptProperties().getProperty('ID_PLANILHA_CASES');
 
-
-
-function teste_CaseTable() {
-
-    let userTable = new UserTable();
-
-    let user = userTable.searchUser( 2 );
-
-    console.log( user );
-}
